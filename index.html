@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destiny Branch - あなたの運命を解き明かす</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-background-dark text-slate-100 min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <!-- 背景アニメーション用コンテナ -->
+    <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- ヘッダー -->
+    <header
+        class="flex items-center justify-center p-4 bg-background-dark/50 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <h1 class="font-display text-xl font-bold tracking-tight cursor-pointer hover:text-primary transition-colors"
+            onclick="location.reload()">Destiny Branch</h1>
+    </header>
+
+    <main id="app-container" class="flex-1 flex flex-col max-w-md mx-auto w-full p-4 relative z-10">
+        <!-- 初期入力画面 -->
+        <section id="input-screen" class="flex-1 flex flex-col gap-8 py-8">
+            <div class="text-center space-y-2">
+                <span class="text-primary text-xs font-bold uppercase tracking-widest">Welcome</span>
+                <h2 class="font-display text-3xl font-bold">運命の分岐点を、<br>今ここで。</h2>
+                <p class="text-slate-400 text-sm">あなたの情報を入力して、星々の導きを確認します。</p>
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 space-y-6 shadow-2xl">
+                <!-- 性別選択 -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-primary/80 uppercase tracking-wider block">性別</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button"
+                            class="gender-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all text-sm font-bold text-white shrink-0"
+                            data-gender="man">男性</button>
+                        <button type="button"
+                            class="gender-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all text-sm font-bold text-white shrink-0"
+                            data-gender="woman">女性</button>
+                        <button type="button"
+                            class="gender-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all text-sm font-bold text-white shrink-0"
+                            data-gender="none">回答しない</button>
+                    </div>
+                    <input type="hidden" id="gender" value="">
+                </div>
+
+                <!-- 誕生日入力 -->
+                <div class="space-y-2">
+                    <label for="birthday"
+                        class="text-xs font-bold text-primary/80 uppercase tracking-wider block">誕生日</label>
+                    <input type="date" id="birthday"
+                        class="w-full bg-background-dark/50 border border-primary/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors custom-date-input">
+                </div>
+
+                <!-- 血液型選択 -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-primary/80 uppercase tracking-wider block">血液型</label>
+                    <div class="grid grid-cols-4 gap-3">
+                        <button type="button"
+                            class="blood-type-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all font-bold text-white"
+                            data-type="A">A</button>
+                        <button type="button"
+                            class="blood-type-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all font-bold text-white"
+                            data-type="B">B</button>
+                        <button type="button"
+                            class="blood-type-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all font-bold text-white"
+                            data-type="O">O</button>
+                        <button type="button"
+                            class="blood-type-btn py-3 rounded-xl border border-primary/20 bg-background-dark/50 hover:bg-primary/10 transition-all font-bold text-white"
+                            data-type="AB">AB</button>
+                    </div>
+                    <input type="hidden" id="blood-type" value="">
+                </div>
+
+                <button id="start-btn"
+                    class="w-full py-4 bg-primary text-background-dark font-bold rounded-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all mt-4 disabled:opacity-50 disabled:pointer-events-none"
+                    disabled>
+                    鑑定を開始する
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- スワイプ質問画面 (初期は非表示) -->
+        <section id="swipe-screen" class="hidden flex-1 flex flex-col gap-6 py-4">
+            <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-end">
+                    <div class="flex flex-col">
+                        <span class="text-primary text-xs font-bold uppercase tracking-widest">Preparation</span>
+                        <h2 class="font-display text-lg">直感の確認</h2>
+                    </div>
+                    <p id="progress-text" class="text-slate-500 text-sm font-medium">1 / 3</p>
+                </div>
+                <div class="h-1.5 w-full bg-primary/10 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-primary transition-all duration-500" style="width: 33%;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex-1 flex items-center justify-center">
+                <div id="card-container" class="relative w-full aspect-[3/4] max-h-[50vh]">
+                    <!-- スワイプ案内オーバーレイ (動的発光) -->
+                    <div id="swipe-glow-left"
+                        class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-red-500/20 to-transparent opacity-0 pointer-events-none z-0 rounded-l-2xl transition-opacity duration-200">
+                    </div>
+                    <div id="swipe-glow-right"
+                        class="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-emerald-500/20 to-transparent opacity-0 pointer-events-none z-0 rounded-r-2xl transition-opacity duration-200">
+                    </div>
+
+                    <!-- 常時表示ガイドラベル -->
+                    <div class="guide-label-container opacity-20">
+                        <div class="flex flex-col items-center gap-1 text-red-500 font-bold animate-pulse-slow">
+                            <span class="material-symbols-outlined text-4xl">arrow_back</span>
+                            <span class="text-[10px] tracking-tighter">NO</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 text-emerald-500 font-bold animate-pulse-slow">
+                            <span class="material-symbols-outlined text-4xl">arrow_forward</span>
+                            <span class="text-[10px] tracking-tighter">YES</span>
+                        </div>
+                    </div>
+
+                    <!-- スワイプ中のみ表示される強調ヒント -->
+                    <div id="swipe-hint"
+                        class="absolute top-4 inset-x-0 flex justify-between px-8 pointer-events-none z-20 opacity-0 transition-opacity duration-300">
+                        <div class="flex flex-col items-center gap-2 text-red-500 font-bold">
+                            <span class="material-symbols-outlined text-6xl">close</span>
+                            <span>NO</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 text-emerald-500 font-bold">
+                            <span class="material-symbols-outlined text-6xl">done</span>
+                            <span>YES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作指示テキスト -->
+            <p class="text-center text-slate-400 text-xs animate-pulse">
+                カードを左右にスワイプ、またはボタンをタップ
+            </p>
+
+            <div class="flex justify-center gap-12 pb-2">
+                <button
+                    class="swipe-action-btn size-14 rounded-full border border-red-500/30 bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500/20 transition-all"
+                    data-action="no">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+                <button
+                    class="swipe-action-btn size-14 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 flex items-center justify-center hover:bg-emerald-500/20 transition-all"
+                    data-action="yes">
+                    <span class="material-symbols-outlined text-3xl">done</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 結果画面 (初期は非表示) -->
+        <section id="result-screen" class="hidden flex-1 flex flex-col gap-6 pb-20">
+            <!-- 結果内容はJSで生成 -->
+        </section>
+    </main>
+
+
+
+    <script src="knowledge.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

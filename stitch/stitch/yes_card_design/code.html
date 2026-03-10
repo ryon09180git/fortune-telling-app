@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mystic Fortune - Oracle's Answer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eecd2b",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#1a1810",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+        }
+        .font-display {
+            font-family: 'Noto Serif', serif;
+        }
+        .mystic-glow {
+            box-shadow: 0 0 40px rgba(238, 205, 43, 0.3);
+        }
+        .oracle-card-bg {
+            background: radial-gradient(circle at center, rgba(238, 205, 43, 0.15) 0%, rgba(26, 24, 16, 1) 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 border-b border-primary/10">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back_ios</span>
+</button>
+<h1 class="font-display text-xl font-bold tracking-tight text-primary">Oracle's Decree</h1>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center p-6 space-y-8">
+<!-- The Yes Card -->
+<div class="relative w-full max-w-sm aspect-[3/4] rounded-xl overflow-hidden mystic-glow border border-primary/30 bg-background-dark flex flex-col items-center justify-center text-center p-8 group">
+<!-- Background Pattern/Image -->
+<div class="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none" data-alt="Deep space nebula with golden stars and cosmic dust" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7ziOR8-GAIisodqg41PsJ9Tiia7Uw_z4M2sJnpUiwroqnTKp-JK-JDaAqKyqcG4aDU3bkC5lkhBiNwzb5aiYAyJdMqmxvV5tVGmIinKV0-zcSp9UmEfJN0rtzLCI7O1n97H-mIymUpWV3QP7RkQwxbz_v3ru1CH7p9yjwi_shHh7FAxH5k-hMMxibK-fGooxOGW4zdJRkSnt_qvJqOdmJFrKBf-lyLC7QWKGWu3a-eWCjRIUbkyWOPglVnUn1Yq7MJRQtvGgFbNM"); background-size: cover; background-position: center;'>
+</div>
+<!-- Radiant Aura -->
+<div class="absolute inset-0 oracle-card-bg pointer-events-none"></div>
+<!-- Card Content -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="mb-6 scale-125">
+<span class="material-symbols-outlined text-primary text-8xl" style="font-variation-settings: 'FILL' 1, 'wght' 200;">
+                        light_mode
+                    </span>
+</div>
+<h2 class="font-display text-7xl font-bold text-primary tracking-widest mb-4">YES</h2>
+<div class="w-16 h-0.5 bg-primary/50 mb-6"></div>
+<p class="font-display text-lg italic text-primary/80 leading-relaxed px-4">
+                    "The celestial bodies align in your favor. Prosperity and clarity await your next step."
+                </p>
+</div>
+<!-- Decorative Corners -->
+<div class="absolute top-4 left-4 border-t-2 border-l-2 border-primary/40 w-8 h-8 rounded-tl-lg"></div>
+<div class="absolute top-4 right-4 border-t-2 border-r-2 border-primary/40 w-8 h-8 rounded-tr-lg"></div>
+<div class="absolute bottom-4 left-4 border-b-2 border-l-2 border-primary/40 w-8 h-8 rounded-bl-lg"></div>
+<div class="absolute bottom-4 right-4 border-b-2 border-r-2 border-primary/40 w-8 h-8 rounded-br-lg"></div>
+</div>
+<!-- Interpretation Text -->
+<div class="text-center max-w-xs space-y-4">
+<h3 class="font-display text-2xl font-bold text-slate-100">The Path is Illuminated</h3>
+<p class="text-slate-400 font-sans leading-relaxed">
+                The golden energy of the Sun card indicates a definitive 'Yes' to your query. The universe encourages you to proceed with confidence and an open heart.
+            </p>
+</div>
+<!-- Action Button -->
+<button class="w-full max-w-xs bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 px-8 rounded-xl transition-all transform active:scale-95 shadow-lg flex items-center justify-center gap-2">
+<span>Continue Your Journey</span>
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="border-t border-primary/10 bg-background-dark/80 backdrop-blur-md px-4 pb-6 pt-3">
+<div class="flex justify-around items-center max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">style</span>
+<p class="text-[10px] font-medium uppercase tracking-wider">Readings</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<p class="text-[10px] font-medium uppercase tracking-wider">Daily Tarot</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">auto_graph</span>
+<p class="text-[10px] font-medium uppercase tracking-wider">Zodiac</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-medium uppercase tracking-wider">Profile</p>
+</a>
+</div>
+</nav>
+</body></html>

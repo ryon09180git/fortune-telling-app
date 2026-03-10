@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eecd2b",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#1a1625", // Adjusted to deep mystical purple-black
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+        }
+        .font-display {
+            font-family: 'Noto Serif', serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 border-b border-primary/10 bg-background-light dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex size-10 shrink-0 items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<h1 class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Cosmic Oracle</h1>
+<div class="flex size-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full hover:bg-primary/10 p-2 text-primary transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Progress Section -->
+<main class="flex-1 flex flex-col max-w-md mx-auto w-full p-4 gap-6">
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="text-primary text-xs font-bold uppercase tracking-widest">Daily Insight</span>
+<h2 class="font-display text-lg">Your Path Today</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">6 of 12</p>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 50%;"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs italic">Seek the truth within your heart...</p>
+</div>
+<!-- Main Swiping Card Area -->
+<div class="relative flex-1 flex flex-col items-center justify-center py-4">
+<!-- Swiping Card Container -->
+<div class="relative w-full aspect-[3/4] @container">
+<!-- Swiping Indicators Overlay (Static Representation) -->
+<div class="absolute inset-0 flex items-center justify-between px-6 pointer-events-none z-10 opacity-30">
+<div class="flex flex-col items-center gap-2 text-red-500">
+<span class="material-symbols-outlined text-5xl">keyboard_double_arrow_left</span>
+<span class="font-bold tracking-tighter text-xl uppercase">No</span>
+</div>
+<div class="flex flex-col items-center gap-2 text-emerald-500">
+<span class="material-symbols-outlined text-5xl">keyboard_double_arrow_right</span>
+<span class="font-bold tracking-tighter text-xl uppercase">Yes</span>
+</div>
+</div>
+<!-- The Mystic Card -->
+<div class="w-full h-full rounded-xl bg-gradient-to-br from-background-dark to-[#2d1b4d] border-2 border-primary/30 shadow-2xl shadow-primary/5 flex flex-col overflow-hidden relative group">
+<!-- Card Background Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay" data-alt="Subtle stardust texture for a mystical space theme" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzpZNmNbrbe_9ZAWYFzrKe4PgGjQOkwxmdG2RSlVMpKHUkGy2_VMR2F01rUP_L0k5f6fSV2Gr3Dwt_CmXIkw-4n_LOVCy_dLxOuy2Z__sXP6C_A0iRG1vZT0_QvZIGCzzyjfV9rYsjX-0EyjCfYqnV2OoM1ep1yqghLl4AnCBigpcH3gO7M2yW9qlxNHDBZEKXSE-rk7yY-XcwSn3mrthVr8J9jhZ8juxaC3VXU-2aOKF9Mzi7U6-ytBj7BHdSjdMu2UbrI5hENyI');"></div>
+<!-- Top Card Symbol -->
+<div class="pt-8 pb-4 flex justify-center">
+<div class="size-20 rounded-full border border-primary/40 flex items-center justify-center bg-primary/5 relative">
+<span class="material-symbols-outlined text-primary text-4xl">star_half</span>
+<!-- Decorative Orbits -->
+<div class="absolute inset-0 border border-primary/20 rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- Question Content -->
+<div class="flex-1 px-8 flex flex-col items-center justify-center text-center gap-4">
+<p class="text-primary/70 text-xs font-bold tracking-[0.2em] uppercase">The Question of Insight</p>
+<h3 class="font-display text-2xl md:text-3xl leading-snug dark:text-slate-100">Do you feel a significant shift in your energy this coming cycle?</h3>
+</div>
+<!-- Bottom Decorative Element -->
+<div class="pb-8 flex justify-center gap-4">
+<div class="size-2 bg-primary/40 rounded-full"></div>
+<div class="size-2 bg-primary rounded-full"></div>
+<div class="size-2 bg-primary/40 rounded-full"></div>
+</div>
+<!-- Corner Accents -->
+<span class="material-symbols-outlined absolute top-4 left-4 text-primary/20 text-xl">storm</span>
+<span class="material-symbols-outlined absolute top-4 right-4 text-primary/20 text-xl">storm</span>
+<span class="material-symbols-outlined absolute bottom-4 left-4 text-primary/20 text-xl">storm</span>
+<span class="material-symbols-outlined absolute bottom-4 right-4 text-primary/20 text-xl">storm</span>
+</div>
+</div>
+<!-- Interaction Help -->
+<div class="mt-8 flex items-center gap-12">
+<div class="flex flex-col items-center gap-2">
+<button class="size-14 rounded-full border border-red-500/30 bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500/20 transition-all">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Swipe Left</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<button class="size-14 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 flex items-center justify-center hover:bg-emerald-500/20 transition-all">
+<span class="material-symbols-outlined text-3xl">done</span>
+</button>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Swipe Right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="border-t border-slate-200 dark:border-primary/10 bg-background-light dark:bg-background-dark/80 backdrop-blur-md px-4 pb-6 pt-2">
+<div class="flex justify-around max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl">diamond</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Oracle</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-primary/40 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">history</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">History</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-primary/40 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">brightness_3</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Zodiac</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-primary/40 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

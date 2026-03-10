@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Destiny - Celestial Guidance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eecd2b",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#221f10",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Noto Sans", sans-serif;
+        }
+        .font-display {
+            font-family: "Noto Serif", serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 justify-between border-b border-primary/10">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-display font-bold leading-tight tracking-tight flex-1 text-center pr-10">Your Destiny</h2>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center p-6 @container">
+<!-- Result Card -->
+<div class="w-full max-w-md bg-white/5 dark:bg-primary/5 rounded-xl border border-primary/20 overflow-hidden shadow-2xl backdrop-blur-sm">
+<!-- Mystical Illustration Area -->
+<div class="relative w-full aspect-[3/4] overflow-hidden bg-background-dark">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/80 z-10"></div>
+<img alt="Celestial tarot card showing golden stars and moon phases" class="w-full h-full object-cover opacity-80" data-alt="Mystical tarot card with gold celestial patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6xnIFOoP8HSIZA2E4F05IN6W6aiMIEE7lBK5LLEBOacUl_3A79XBx09vOjb7bML5fsJXQC9kuXheDSXP-lMEiOUVwWtwoVamhf-dul4ZFOKVJVClcQJbe1YL3ZOVKq11GD1BtoQDJ_3w6aUGM4TMmvAugM3x3tHva_lquxlQeKVjyTYJYZoSUOpQ1EXMfqyqC6DCfFgNN1BYXd2bdicFQu-zJmzLwIk2tjTLpxiCVXiRciTt2m9AbYvQ8ROLdLU9qZfcZjR9N4U"/>
+<!-- Card Title Overlay -->
+<div class="absolute bottom-6 left-0 right-0 z-20 text-center">
+<span class="text-primary text-sm uppercase tracking-[0.3em] font-medium">The Luminary</span>
+<h1 class="text-white font-display text-4xl font-bold mt-2">The Celestial Path</h1>
+</div>
+</div>
+<!-- Fortune Description -->
+<div class="p-8 text-center">
+<div class="flex justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+</div>
+<p class="text-slate-700 dark:text-slate-300 text-lg leading-relaxed font-display italic">
+                    "The stars align in your favor today. Like the Moon reflected in still waters, your intuition is heightened. Trust the unseen journey as the cosmos unfolds a new chapter of prosperity and spiritual growth."
+                </p>
+<div class="mt-6 pt-6 border-t border-primary/10">
+<p class="text-primary/80 text-sm font-medium uppercase tracking-widest">Aura Color: Golden Ember</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full max-w-md mt-8 flex flex-col gap-4">
+<button class="w-full py-4 bg-primary text-background-dark font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">share</span>
+                Share Your Fate
+            </button>
+<button class="w-full py-4 border border-primary/30 text-primary font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">restart_alt</span>
+                Consult the Stars Again
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 w-full border-t border-primary/10 bg-background-light dark:bg-background-dark px-4 pb-6 pt-2">
+<div class="flex gap-2 max-w-md mx-auto">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 py-2 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">auto_awesome</span>
+<span class="text-[10px] uppercase font-bold">Destiny</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 py-2 text-slate-500 dark:text-primary/40" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="text-[10px] uppercase font-bold">Energy</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 py-2 text-slate-500 dark:text-primary/40" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] uppercase font-bold">Past</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 py-2 text-slate-500 dark:text-primary/40" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] uppercase font-bold">Soul</span>
+</a>
+</div>
+</nav>
+</body></html>
